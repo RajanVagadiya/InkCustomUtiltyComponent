@@ -65,9 +65,17 @@ const App = () => {
     setSelectedItems(selected);
     console.log('After apply - selectedItems should be:', selected);
   };
+  
+   const handleLeftIconPress = () => {
+    Alert.alert('Left Icon', 'Back button pressed');
+  };
 
+  const handleRightIconPress = (index: number) => {
+    Alert.alert('Right Icon', `Icon at index ${index} pressed`);
+  };
   return (
     <View style={styles.container}>
+      {/* Custom text Fied Ink Navbar */}
       {/* <InkField
         title="Name"
         width={'90%'}
@@ -77,6 +85,8 @@ const App = () => {
         borderRadius={9}
         isBadInput={name.length === 0 ? 'Name is required' : undefined}
       /> */}
+
+      {/* Custom Button Ink Navbar */}
       {/* <InkButton
         width={'90%'}
         height={50}
@@ -88,16 +98,19 @@ const App = () => {
         textWeight={'600'}
         onPress={() => Alert.alert('Hello')}
       /> */}
-      <InkNavbar
+
+       {/* Custom Navbar */}
+      {/* <InkNavbar
         tabItems={tabItems}
         onSelected={handleTabSelect}
         height={64}
         bgColor="#ffffff"
         activeColor="#007BFF"
         inactiveColor="#888888"
-      />
+      /> */}
 
-      {/* <InkScreen
+      {/* Custom intro screen */}
+      <InkScreen
         screens={[
           {
             image: 'https://reactnative.dev/img/tiny_logo.png',
@@ -111,7 +124,7 @@ const App = () => {
           },
           {
             image:
-              'https://www.shutterstock.com/image-vector/parshuram-jayanti-illustration-hindu-festival-260nw-2610186839.jpg',
+              'https://reactnative.dev/img/tiny_logo.png',
             title: 'Slide 3',
             desc: 'Description 3',
           },
@@ -122,21 +135,26 @@ const App = () => {
         inactiveDotColor="gray"
         bgColor="#f0f0f0"
         buttonBgColor="black"
-      /> */}
-      {/* <InkHeader
-        title={'Title'}
-        titleStyle={{ fontSize: 20, fontWeight: 'bold' }}
-        bgColor={'white'}
-        rightIconStyle={{ width: 25, height: 25 }}
-        leftIconStyle={{ width: 25, height: 25 }}
-        leftIcons={require('./assets/left.png')}
-        rightIcons={[require('./assets/right.png')]}
-        onClickLeft={() => Alert.alert('Left')}
-        onClickRight={(index: number) => Alert.alert('Right')}
-      /> */}
+      />
+
+      {/* Custom Header */}
+       {/* <InkHeader
+            title="Home"
+            leftIcon={{ name: 'menu', library: 'MaterialIcons' }}
+            rightIcons={[
+              { name: 'search', library: 'MaterialIcons' },
+              { name: 'notifications', library: 'MaterialIcons' }
+            ]}
+            onClickLeft={handleLeftIconPress}
+            onClickRight={handleRightIconPress}
+            iconColor="black"
+            iconSize={24}
+          /> */}
+
+          {/* ITEM PICKER*/}
 
       {/* Use case of Item Picker */}
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      {/* <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <TouchableOpacity
           style={{
             backgroundColor: '#007AFF',
@@ -176,9 +194,8 @@ const App = () => {
           onClose={() => setIsPickerVisible(false)}
           title="Choose an Option"
           selectedOptionBgColor="#007AFF"
-        />{' '}
-        *
-        {/* <InkMultiItemPicker
+        />
+        <InkMultiItemPicker
           visible={isPickerVisible}
           options={[
             'Option 1',
@@ -193,9 +210,11 @@ const App = () => {
           onClose={() => setIsPickerVisible(false)}
           title="Choose Multiple Items"
           selectedOptionBgColor="#007AFF"
-        /> */}
-      </View>
+        />
+      </View> */}
       
+
+          {/* ALERT BOX  */}
       {/* Use case of Alert Box */}
       <TouchableOpacity
         style={{
@@ -233,11 +252,11 @@ const App = () => {
       /> */}
 
       {/* Error Alert usage */}
-      <InkErrorAlertBox
+      {/* <InkErrorAlertBox
         visible={isAlertVisible}
         message={'An error occurred'}
         onClose={() =>setIsAlertVisible(false)}
-      />
+      /> */}
     </View>
   );
 };
