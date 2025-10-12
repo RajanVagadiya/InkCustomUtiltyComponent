@@ -34,7 +34,7 @@ export interface InkHeaderProps {
   showShadow?: boolean;
 }
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const { width: SCREEN_WIDTH, } = Dimensions.get('window');
 const HEADER_HEIGHT = Platform.OS === 'ios' ? 56 : 82;
 const DEFAULT_ICON_SIZE = 24;
 const ICON_TOUCHABLE_SIZE = 48;

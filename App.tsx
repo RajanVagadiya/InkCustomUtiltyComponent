@@ -17,16 +17,17 @@ import InkSuccessAlertBox from './src/components/InkSuccessAlertBox';
 import InkWarningAlertBox from './src/components/InkWarningAlertBox';
 import { InkConfirmAlertBox } from './src/components/InkConfirmAlertBox';
 import InkMultiItemPicker from './src/components/InkMultiItemPicker';
-import { InkErrorAlertBox } from './src/components/InkErrorAlertBox';
+import InkInputDialog from './src/components/InkInputDialog';
 
 const App = () => {
   const [name, setName] = useState('');
   const [selectedTabItem, setSelectedTabItem] = useState(0);
   const [isPickerVisible, setIsPickerVisible] = useState(false);
-  const [selectedValue, setSelectedValue] = React.useState<string>('');
+  const [selectedValue, setSelectedValue] = useState<string>('');
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
-  
+  const [isDialogBoxVisible, setIsDialogBoxVisible] = useState<boolean>(false);
+
   const tabItems = [
     {
       title: 'Home',
@@ -65,8 +66,8 @@ const App = () => {
     setSelectedItems(selected);
     console.log('After apply - selectedItems should be:', selected);
   };
-  
-   const handleLeftIconPress = () => {
+
+  const handleLeftIconPress = () => {
     Alert.alert('Left Icon', 'Back button pressed');
   };
 
@@ -99,7 +100,7 @@ const App = () => {
         onPress={() => Alert.alert('Hello')}
       /> */}
 
-       {/* Custom Navbar */}
+      {/* Custom Navbar */}
       {/* <InkNavbar
         tabItems={tabItems}
         onSelected={handleTabSelect}
@@ -110,7 +111,7 @@ const App = () => {
       /> */}
 
       {/* Custom intro screen */}
-      <InkScreen
+      {/* <InkScreen
         screens={[
           {
             image: 'https://reactnative.dev/img/tiny_logo.png',
@@ -123,22 +124,21 @@ const App = () => {
             desc: 'Description 2',
           },
           {
-            image:
-              'https://reactnative.dev/img/tiny_logo.png',
+            image: 'https://reactnative.dev/img/tiny_logo.png',
             title: 'Slide 3',
             desc: 'Description 3',
           },
         ]}
-        titleStyle={{ fontSize: 30, color: 'blue',marginTop: 12}}
+        titleStyle={{ fontSize: 30, color: 'blue', marginTop: 12 }}
         descStyle={{ fontSize: 20, color: 'red' }}
         activeDotColor="black"
         inactiveDotColor="gray"
         bgColor="#f0f0f0"
         buttonBgColor="black"
-      />
+      /> */}
 
       {/* Custom Header */}
-       {/* <InkHeader
+      {/* <InkHeader
             title="Home"
             leftIcon={{ name: 'menu', library: 'MaterialIcons' }}
             rightIcons={[
@@ -151,10 +151,10 @@ const App = () => {
             iconSize={24}
           /> */}
 
-          {/* ITEM PICKER*/}
+      {/* ITEM PICKER*/}
 
       {/* Use case of Item Picker */}
-      {/* <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <TouchableOpacity
           style={{
             backgroundColor: '#007AFF',
@@ -186,7 +186,7 @@ const App = () => {
               : 'None selected'}
           </Text>
         </View>
-        <InkSingleItemPicker
+        {/* <InkSingleItemPicker
           visible={isPickerVisible}
           options={['Option 1', 'Option 2', 'Option 3']}
           selectedValue={selectedValue}
@@ -194,8 +194,26 @@ const App = () => {
           onClose={() => setIsPickerVisible(false)}
           title="Choose an Option"
           selectedOptionBgColor="#007AFF"
-        />
-        <InkMultiItemPicker
+        /> */}
+        {/* <InkSingleItemPicker
+          visible={isPickerVisible}
+          options={['Option 1', 'Option 2', 'Option 3']}
+          selectedValue={selectedValue}
+          onSelect={setSelectedValue}
+          onClose={() => setIsPickerVisible(false)}
+          // Customize appearance
+          title="Choose Your Preference"
+          titleColor="#1F2937"
+          selectedOptionBackgroundColor="#10B981"
+          optionBorderRadius={16}
+          containerBorderRadius={28}
+          // Custom text styles
+          optionTextStyle={{ fontSize: 16, fontFamily: 'YourFont' }}
+          selectedOptionTextStyle={{ fontWeight: '700' }}
+          outerTouchCancel={false}
+          showCloseButton={false}
+        /> */}
+        {/* <InkMultiItemPicker
           visible={isPickerVisible}
           options={[
             'Option 1',
@@ -210,11 +228,32 @@ const App = () => {
           onClose={() => setIsPickerVisible(false)}
           title="Choose Multiple Items"
           selectedOptionBgColor="#007AFF"
+        /> */}
+        <InkMultiItemPicker
+          visible={isPickerVisible}
+          options={['Option 1', 'Option 2', 'Option 3', 'Option 4']}
+          selectedValues={selectedItems}
+          onApply={setSelectedItems}
+          onClose={() => setIsPickerVisible(false)}
+          // Customize appearance
+          title="Choose Multiple Items"
+          selectedOptionBackgroundColor="#10B981"
+          applyButtonColor="#10B981"
+          // Custom counter
+          counterText={count => `✓ ${count} selected`}
+          // Button customization
+          resetButtonText="Clear All"
+          applyButtonText="Confirm"
+          buttonBorderRadius={16}
+          buttonHeight={52}
+          // Drag handle
+          dragHandleColor="#9CA3AF"
+          dragHandleWidth={50}
+          showCloseButton={false}
         />
-      </View> */}
-      
+      </View>
 
-          {/* ALERT BOX  */}
+      {/* ALERT BOX  */}
       {/* Use case of Alert Box */}
       <TouchableOpacity
         style={{
@@ -256,6 +295,126 @@ const App = () => {
         visible={isAlertVisible}
         message={'An error occurred'}
         onClose={() =>setIsAlertVisible(false)}
+      /> */}
+
+      {/* Dialog Box */}
+      <TouchableOpacity
+        style={{
+          backgroundColor: '#007AFF',
+          padding: 15,
+          borderRadius: 10,
+          marginBottom: 150,
+        }}
+        onPress={() => setIsDialogBoxVisible(true)}
+      >
+        <Text style={{ color: 'white', fontSize: 16 }}>Show Dialog Box</Text>
+      </TouchableOpacity>
+      {/* <InkInputDialog
+        visible={isDialogBoxVisible}
+        title="Sign In"
+        onClose={() => setIsDialogBoxVisible(false)}
+        onSubmit={values => {
+          console.log('Email:', values.email);
+          console.log('Password:', values.password);
+        }}
+        inputs={[
+          {
+            id: 'email',
+            label: 'Email',
+            placeholder: 'Enter your email',
+            type: 'email',
+            required: true,
+            leftIcon: 'mail-outline',
+          },
+          {
+            id: 'password',
+            label: 'Password',
+            placeholder: 'Enter your password',
+            type: 'password',
+            required: true,
+            minLength: 6,
+            leftIcon: 'lock-closed-outline',
+          },
+        ]}
+        submitButtonText="Sign In"
+      /> */}
+      <InkInputDialog
+        visible={isDialogBoxVisible}
+        title="Update Profile"
+        inputs={[
+          {
+            id: 'username',
+            label: 'Username',
+            placeholder: 'Enter username',
+            // defaultValue: currentUser.username,
+            // leftIcon: 'at-outline',
+            // rightIcon: 'eye-outline',
+          },
+          // {
+          //   id: 'bio',
+          //   label: 'Bio',
+          //   placeholder: 'Tell us about yourself',
+          //   multiline: true,
+          //   numberOfLines: 3,
+          //   maxLength: 200,
+          // },
+        ]}
+        // Custom styling
+        inputBorderRadius={16}
+        inputFocusBorderColor="#10B981"
+        submitButtonColor="#10B981"
+        labelFontWeight="700"
+        showRequiredAsterisk={true}
+        inputHeight={52}
+        onClose={() => setIsDialogBoxVisible(false)}
+        onSubmit={values => {
+          console.log('Username:', values.username);
+          console.log('Bio:', values.bio);
+        }}
+        inputMarginBottom={0}
+      />
+      {/* <InkInputDialog
+        visible={isLoginVisible}
+        title="Send Feedback"
+        showIcon={true}
+        iconName="chatbubbles-outline"
+        onClose={() => setIsLoginVisible(false)}
+        onSubmit={values => console.log(values)}
+        inputs={[
+          {
+            id: 'subject',
+            label: 'Subject',
+            placeholder: 'What is this about?',
+            required: true,
+            maxLength: 100,
+          },
+          {
+            id: 'message',
+            label: 'Message',
+            placeholder: 'Tell us more...',
+            multiline: true,
+            numberOfLines: 4,
+            required: true,
+            minLength: 10,
+            maxLength: 500,
+          },
+          {
+            id: 'rating',
+            label: 'Rating (1-5)',
+            placeholder: 'Rate your experience',
+            type: 'number',
+            leftIcon: 'star-outline',
+            validation: value => {
+              const num = parseInt(value);
+              if (num < 1 || num > 5) {
+                return 'Rating must be between 1 and 5';
+              }
+              return null;
+            },
+          },
+        ]}
+        submitButtonText="Send Feedback"
+        cancelButtonText="Not Now"
       /> */}
     </View>
   );

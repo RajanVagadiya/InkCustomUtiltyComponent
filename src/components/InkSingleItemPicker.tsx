@@ -6,39 +6,142 @@ import {
   TouchableOpacity,
   Pressable,
   ScrollView,
+  TextStyle,
+  ViewStyle,
 } from 'react-native';
 import React from 'react';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
-interface BottomSheetProps {
+interface InkSingleItemPickerProps {
   visible: boolean;
-  selectedOptionBgColor?: string;
   options: string[];
   onClose: () => void;
   onSelect: (option: string) => void;
   selectedValue?: string;
+  
+  // Title customization
   title?: string;
+  titleStyle?: TextStyle;
+  titleColor?: string;
+  
+  // Option customization
+  optionTextStyle?: TextStyle;
+  optionTextColor?: string;
+  optionBackgroundColor?: string;
+  optionBorderColor?: string;
+  optionBorderWidth?: number;
+  optionBorderRadius?: number;
+  optionPadding?: number;
+  optionMarginBottom?: number;
+  
+  // Selected option customization
+  selectedOptionBackgroundColor?: string;
+  selectedOptionBorderColor?: string;
+  selectedOptionTextColor?: string;
+  selectedOptionTextStyle?: TextStyle;
+  selectedOptionBorderWidth?: number;
+  
+  // Container customization
+  containerBackgroundColor?: string;
+  containerBorderRadius?: number;
+  overlayColor?: string;
+  overlayOpacity?: number;
+  maxHeight?: number | `${number}%`;
+  
+  // Icon customization
+  showCheckIcon?: boolean;
+  checkIconName?: string;
+  checkIconSize?: number;
+  checkIconColor?: string;
+  closeIconName?: string;
+  closeIconSize?: number;
+  closeIconColor?: string;
+  
+  // Drag handle customization
+  showDragHandle?: boolean;
+  dragHandleColor?: string;
+  dragHandleWidth?: number;
+  dragHandleHeight?: number;
+  dragHandleBorderRadius?: number;
+  
+  // Behavior
   outerTouchCancel?: boolean;
+  closeDelay?: number;
+  showCloseButton?: boolean;
+  
+  // Custom styles
+  headerStyle?: ViewStyle;
+  optionContainerStyle?: ViewStyle;
+  overlayStyle?: ViewStyle;
 }
 
-const InkSingleItemPicker = ({
+const InkSingleItemPicker: React.FC<InkSingleItemPickerProps> = ({
   visible = false,
-  selectedOptionBgColor = '#007AFF',
   options,
   onClose,
   onSelect,
   selectedValue,
+  
+  // Title props
   title = 'Select an Option',
-  outerTouchCancel = false,
-}: BottomSheetProps) => {
+  titleStyle,
+  titleColor = '#111827',
+  
+  // Option props
+  optionTextStyle,
+  optionTextColor = '#374151',
+  optionBackgroundColor = '#F9FAFB',
+  optionBorderColor = '#E5E7EB',
+  optionBorderWidth = 1,
+  optionBorderRadius = 12,
+  optionPadding = 16,
+  optionMarginBottom = 10,
+  
+  // Selected option props
+  selectedOptionBackgroundColor = '#007AFF',
+  selectedOptionBorderColor,
+  selectedOptionTextColor = '#FFFFFF',
+  selectedOptionTextStyle,
+  selectedOptionBorderWidth = 1.5,
+  
+  // Container props
+  containerBackgroundColor = '#FFFFFF',
+  containerBorderRadius = 24,
+  overlayColor = '#000000',
+  overlayOpacity = 0.5,
+  maxHeight = '80%',
+  
+  // Icon props
+  showCheckIcon = true,
+  checkIconName = 'checkmark-circle',
+  checkIconSize = 22,
+  checkIconColor,
+  closeIconName = 'close-circle',
+  closeIconSize = 28,
+  closeIconColor = '#6B7280',
+  
+  // Drag handle props
+  showDragHandle = true,
+  dragHandleColor = '#D1D5DB',
+  dragHandleWidth = 40,
+  dragHandleHeight = 4,
+  dragHandleBorderRadius = 2,
+  
+  // Behavior props
+  outerTouchCancel = true,
+  closeDelay = 200,
+  showCloseButton = true,
+  
+  // Custom styles
+  headerStyle,
+  optionContainerStyle,
+  overlayStyle,
+}) => {
   const handleOptionSelect = (option: string) => {
-    console.log('Selected option:', option);
-    console.log('Current selectedValue:', selectedValue);
     onSelect(option);
-    // Don't close immediately to see the selection change
     setTimeout(() => {
       onClose();
-    }, 150);
+    }, closeDelay);
   };
 
   const handleOverlayPress = () => {
@@ -47,20 +150,84 @@ const InkSingleItemPicker = ({
     }
   };
 
+  const finalCheckIconColor = checkIconColor || selectedOptionTextColor;
+  const finalSelectedBorderColor = selectedOptionBorderColor || selectedOptionBackgroundColor;
+
   return (
     <Modal visible={visible} transparent={true} animationType="slide">
-      <Pressable style={styles.overlay} onPress={handleOverlayPress}>
+      <Pressable
+        style={[
+          styles.overlay,
+          {
+            backgroundColor: `${overlayColor}${Math.round(overlayOpacity * 255).toString(16).padStart(2, '0')}`,
+          },
+          overlayStyle,
+        ]}
+        onPress={handleOverlayPress}
+      >
         <Pressable
-          style={styles.sheetContainer}
+          style={[
+            styles.sheetContainer,
+            {
+              backgroundColor: containerBackgroundColor,
+              borderTopLeftRadius: containerBorderRadius,
+              borderTopRightRadius: containerBorderRadius,
+              maxHeight: maxHeight,
+            },
+          ]}
           onPress={e => e.stopPropagation()}
         >
-          <View style={styles.header}>
-            <Text style={styles.title}>{title}</Text>
-            <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-              <Ionicons name="close-circle" size={26} color="#6B7280" />
+          {/* Drag Handle */}
+          {showDragHandle && (
+            <TouchableOpacity
+              onPress={onClose}
+              style={styles.dragHandleContainer}
+              activeOpacity={0.7}
+            >
+              <View
+                style={[
+                  styles.dragHandle,
+                  {
+                    backgroundColor: dragHandleColor,
+                    width: dragHandleWidth,
+                    height: dragHandleHeight,
+                    borderRadius: dragHandleBorderRadius,
+                  },
+                ]}
+              />
             </TouchableOpacity>
+          )}
+
+          {/* Header */}
+          <View style={[styles.header, headerStyle]}>
+            <Text
+              style={[
+                styles.title,
+                { color: titleColor },
+                titleStyle,
+              ]}
+            >
+              {title}
+            </Text>
+            {showCloseButton && (
+              <TouchableOpacity
+                onPress={onClose}
+                style={styles.closeButton}
+                activeOpacity={0.6}
+              >
+                <Ionicons
+                  name={closeIconName}
+                  size={closeIconSize}
+                  color={closeIconColor}
+                />
+              </TouchableOpacity>
+            )}
           </View>
 
+          {/* Divider */}
+          <View style={styles.divider} />
+
+          {/* Options List */}
           <ScrollView
             style={styles.optionsContainer}
             showsVerticalScrollIndicator={false}
@@ -68,16 +235,28 @@ const InkSingleItemPicker = ({
           >
             {options.map((option: string, index: number) => {
               const isSelected = selectedValue === option;
+              
               return (
                 <TouchableOpacity
                   key={`${option}-${index}`}
                   style={[
                     styles.optionBtn,
-                    isSelected && {
-                      backgroundColor: selectedOptionBgColor,
-                      borderColor: selectedOptionBgColor,
-                      borderWidth: 1.5,
+                    {
+                      backgroundColor: isSelected
+                        ? selectedOptionBackgroundColor
+                        : optionBackgroundColor,
+                      borderColor: isSelected
+                        ? finalSelectedBorderColor
+                        : optionBorderColor,
+                      borderWidth: isSelected
+                        ? selectedOptionBorderWidth
+                        : optionBorderWidth,
+                      borderRadius: optionBorderRadius,
+                      paddingVertical: optionPadding * 0.625,
+                      paddingHorizontal: optionPadding,
+                      marginBottom: optionMarginBottom,
                     },
+                    optionContainerStyle,
                   ]}
                   onPress={() => handleOptionSelect(option)}
                   activeOpacity={0.7}
@@ -85,16 +264,22 @@ const InkSingleItemPicker = ({
                   <Text
                     style={[
                       styles.optionText,
-                      isSelected && styles.selectedOptionText,
+                      {
+                        color: isSelected
+                          ? selectedOptionTextColor
+                          : optionTextColor,
+                      },
+                      optionTextStyle,
+                      isSelected && selectedOptionTextStyle,
                     ]}
                   >
                     {option}
                   </Text>
-                  {isSelected && (
+                  {isSelected && showCheckIcon && (
                     <Ionicons
-                      name="checkmark-circle"
-                      size={20}
-                      color="#FFFFFF"
+                      name={checkIconName}
+                      size={checkIconSize}
+                      color={finalCheckIconColor}
                     />
                   )}
                 </TouchableOpacity>
@@ -112,71 +297,67 @@ export default InkSingleItemPicker;
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
     justifyContent: 'flex-end',
   },
   sheetContainer: {
     width: '100%',
-    backgroundColor: '#FFFFFF',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    paddingTop: 16,
-    paddingBottom: 20,
-    paddingHorizontal: 18,
+    paddingTop: 12,
+    paddingBottom: 24,
+    paddingHorizontal: 20,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: -3 },
-    shadowOpacity: 0.12,
-    shadowRadius: 6,
-    maxHeight: '78%',
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
+    elevation: 8,
+  },
+  dragHandleContainer: {
+    width: '100%',
+    alignItems: 'center',
+    paddingVertical: 8,
+    marginBottom: 4,
+  },
+  dragHandle: {
+    alignSelf: 'center',
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
-    paddingBottom: 8,
+    marginBottom: 12,
   },
   title: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#111827',
+    fontSize: 18,
+    fontWeight: '700',
     flex: 1,
-    marginRight: 8,
+    marginRight: 12,
   },
   closeButton: {
-    padding: 2,
-    marginLeft: 4,
+    padding: 4,
+    borderRadius: 20,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: '#E5E7EB',
+    marginBottom: 16,
+    opacity: 0.5,
   },
   optionsContainer: {
     flexGrow: 0,
-    maxHeight: '85%',
   },
   optionsContentContainer: {
-    paddingBottom: 8,
+    paddingBottom: 4,
   },
   optionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 10,
-    marginBottom: 8,
-    backgroundColor: '#F9FAFB',
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-    minHeight: 48,
+    minHeight: 52,
   },
   optionText: {
-    fontSize: 13,
-    fontWeight: '400',
-    color: '#374151',
-    flex: 1,
-    marginRight: 8,
-    lineHeight: 18,
-  },
-  selectedOptionText: {
-    color: '#FFFFFF',
+    fontSize: 15,
     fontWeight: '500',
+    flex: 1,
+    marginRight: 12,
+    lineHeight: 20,
   },
 });
